@@ -32,6 +32,8 @@ h2{font-size:20px;margin:36px 0 6px;padding-top:24px;border-top:1px solid #cfd6d
 p{margin:6px 0}
 ol{margin:10px 0 0;padding-left:26px}
 li{margin:8px 0}
+li b{white-space:nowrap}
+.phu{color:var(--mo);font-size:16px;margin-top:12px}
 #cai{width:100%;margin-top:12px}
 </style>
 </head>
@@ -52,11 +54,34 @@ li{margin:8px 0}
       <li data-zh="選擇「Mở bằng trình duyệt」（Open in browser，用瀏覽器開啟）。">Chọn <b>Mở bằng trình duyệt</b> (Open in browser).</li>
       <li data-zh="在瀏覽器中依照頁面說明繼續操作。">Trang mở lại trong trình duyệt, làm tiếp theo hướng dẫn ở đó.</li>
     </ol>
-    <ol data-may="iphone" hidden>
-      <li data-zh="點「分享」按鈕（方框加向上箭頭）。">Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên).</li>
-      <li data-zh="往下滑，選擇「加入主畫面」。">Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li>
+    <div data-may="iphone27" hidden><ol>
+      <li data-zh="點畫面下方網址左側的「≡」。">Bấm dấu <b>≡</b> ở bên trái địa chỉ trang, cuối màn hình.</li>
+      <li data-zh="選擇「分享」。">Chọn <b>Chia sẻ</b>.</li>
+      <li data-zh="往下滑或點「更多」，選擇「加入主畫面」。">Kéo xuống hoặc bấm <b>Xem thêm</b>, chọn <b>Thêm vào MH chính</b>.</li>
       <li data-zh="點右上角的「加入」。">Bấm <b>Thêm</b> ở góc trên bên phải.</li>
     </ol>
+    <p class="phu" data-zh="若畫面上已有「分享」按鈕（方框加向上箭頭），請直接點該按鈕，再接著操作第 3 步。">Nếu thấy sẵn nút <b>Chia sẻ</b> (hình vuông có mũi tên lên) thì bấm nút đó, rồi làm tiếp bước 3.</p>
+    </div>
+    <div data-may="iphone26" hidden><ol>
+      <li data-zh="點畫面下方網址右側的「⋯」。">Bấm dấu <b>⋯</b> ở bên phải địa chỉ trang, cuối màn hình.</li>
+      <li data-zh="選擇「分享」。">Chọn <b>Chia sẻ</b>.</li>
+      <li data-zh="往下滑或點「更多」，選擇「加入主畫面」。">Kéo xuống hoặc bấm <b>Xem thêm</b>, chọn <b>Thêm vào MH chính</b>.</li>
+      <li data-zh="點右上角的「加入」。">Bấm <b>Thêm</b> ở góc trên bên phải.</li>
+    </ol>
+    <p class="phu" data-zh="若畫面上已有「分享」按鈕（方框加向上箭頭），請直接點該按鈕，再接著操作第 3 步。">Nếu thấy sẵn nút <b>Chia sẻ</b> (hình vuông có mũi tên lên) thì bấm nút đó, rồi làm tiếp bước 3.</p>
+    </div>
+    <div data-may="iphone" hidden><ol>
+      <li data-zh="點畫面下方的「分享」按鈕（方框加向上箭頭）。">Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên) ở cuối màn hình.</li>
+      <li data-zh="往下滑或點「更多」，選擇「加入主畫面」。">Kéo xuống hoặc bấm <b>Xem thêm</b>, chọn <b>Thêm vào MH chính</b>.</li>
+      <li data-zh="點右上角的「加入」。">Bấm <b>Thêm</b> ở góc trên bên phải.</li>
+    </ol>
+    </div>
+    <div data-may="iphoneKhac" hidden><ol>
+      <li data-zh="點右上角的「分享」按鈕（方框加向上箭頭）。">Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên) ở góc trên bên phải.</li>
+      <li data-zh="往下滑或點「更多」，選擇「加入主畫面」。">Kéo xuống hoặc bấm <b>Xem thêm</b>, chọn <b>Thêm vào MH chính</b>.</li>
+      <li data-zh="點右上角的「加入」。">Bấm <b>Thêm</b> ở góc trên bên phải.</li>
+    </ol>
+    </div>
     <ol data-may="samsung" hidden>
       <li data-zh="點右下角的「☰」。">Bấm dấu <b>☰</b> ở góc dưới bên phải.</li>
       <li data-zh="選擇「新增頁面至」，再選「主畫面」。">Chọn <b>Thêm trang vào</b>, rồi chọn <b>Màn hình chính</b>.</li>
@@ -92,7 +117,10 @@ $('ngonNgu').onclick = () => {
 };
 hien();
 
-const may = /Zalo/i.test(ua) ? 'zalo' : /iPhone|iPad|iPod/.test(ua) ? 'iphone' : /SamsungBrowser/.test(ua) ? 'samsung' : /Android/.test(ua) ? 'android' : 'may';
+// iPhone: nút Chia sẻ đổi chỗ theo đời Safari (27: dấu ≡, 26: dấu ⋯, cũ hơn: hiện sẵn).
+const doi = Number((/Version\/(\d+)/.exec(ua) || [])[1]);
+const iphone = !/Version\//.test(ua) || /CriOS|FxiOS|EdgiOS/.test(ua) ? 'iphoneKhac' : doi >= 27 ? 'iphone27' : doi === 26 ? 'iphone26' : 'iphone';
+const may = /Zalo/i.test(ua) ? 'zalo' : /iPhone|iPad|iPod/.test(ua) ? iphone : /SamsungBrowser/.test(ua) ? 'samsung' : /Android/.test(ua) ? 'android' : 'may';
 document.querySelector('[data-may=' + may + ']').hidden = false;
 
 // Chrome trên Android cho phép thêm nút chỉ với một lần bấm.

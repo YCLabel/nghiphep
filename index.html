@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nghỉ phép - Yung Chang</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04125b">
+<meta name="apple-mobile-web-app-title" content="Nghỉ phép">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+// ===== KHI LINK GOOGLE ĐỔI, CHỈ SỬA DÒNG DƯỚI ĐÂY =====
+const LINK = 'https://script.google.com/macros/s/AKfycbzEQ_hSXfTttUruT2c8DFAc1R5Ti0x4Yf4DPrnTXVoPEhcoW0Z4gIBophbGl4jkw4zB/exec';
+// =======================================================
+</script>
+<style>
+:root{color-scheme:light;--ink:#14202e;--mo:#566373;--xanh:#04125b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+main{max-width:480px;margin:auto;padding:16px 20px 40px}
+.tren{text-align:right}
+.logo{display:block;width:190px;margin:20px auto 24px}
+h1{font-size:28px;line-height:1.2;text-align:center;margin:0}
+.cty{text-align:center;color:var(--mo);margin:6px 0 28px}
+button,.vao{font:inherit;font-weight:600;border-radius:8px;border:1.5px solid var(--xanh);background:#fff;color:var(--xanh);min-height:48px;padding:8px 16px;cursor:pointer}
+.vao{display:grid;place-items:center;text-decoration:none;text-align:center;background:var(--xanh);color:#fff;min-height:64px;font-size:21px}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+h2{font-size:20px;margin:36px 0 6px;padding-top:24px;border-top:1px solid #cfd6de}
+p{margin:6px 0}
+ol{margin:10px 0 0;padding-left:26px}
+li{margin:8px 0}
+#cai{width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="tren"><button id="ngonNgu" type="button">中文</button></div>
+  <img class="logo" src="logo.svg" alt="Yung Chang" width="286" height="170" style="height:auto">
+  <h1 data-zh="請假申請">Đăng ký nghỉ phép</h1>
+  <p class="cty">Yung Chang Label Việt Nam</p>
+  <a class="vao" id="vao" data-zh="進入請假申請">Vào đăng ký nghỉ phép</a>
+
+  <section id="huongDan">
+    <h2 data-zh="在手機桌面新增按鈕">Tạo nút trên màn hình điện thoại</h2>
+    <p data-zh="只需設定一次，之後點按鈕即可進入。">Làm một lần, sau này bấm nút là vào ngay.</p>
+    <button id="cai" type="button" hidden data-zh="新增至主畫面">Thêm nút vào màn hình</button>
+    <ol data-may="zalo" hidden>
+      <li data-zh="點右上角的「⋯」。">Bấm dấu <b>⋯</b> ở góc trên bên phải.</li>
+      <li data-zh="選擇「Mở bằng trình duyệt」（Open in browser，用瀏覽器開啟）。">Chọn <b>Mở bằng trình duyệt</b> (Open in browser).</li>
+      <li data-zh="在瀏覽器中依照頁面說明繼續操作。">Trang mở lại trong trình duyệt, làm tiếp theo hướng dẫn ở đó.</li>
+    </ol>
+    <ol data-may="iphone" hidden>
+      <li data-zh="點「分享」按鈕（方框加向上箭頭）。">Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên).</li>
+      <li data-zh="往下滑，選擇「加入主畫面」。">Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li>
+      <li data-zh="點右上角的「加入」。">Bấm <b>Thêm</b> ở góc trên bên phải.</li>
+    </ol>
+    <ol data-may="samsung" hidden>
+      <li data-zh="點右下角的「☰」。">Bấm dấu <b>☰</b> ở góc dưới bên phải.</li>
+      <li data-zh="選擇「新增頁面至」，再選「主畫面」。">Chọn <b>Thêm trang vào</b>, rồi chọn <b>Màn hình chính</b>.</li>
+      <li data-zh="點「新增」。">Bấm <b>Thêm</b>.</li>
+    </ol>
+    <ol data-may="android" hidden>
+      <li data-zh="點右上角的「⋮」。">Bấm dấu <b>⋮</b> ở góc trên bên phải.</li>
+      <li data-zh="選擇「加到主畫面」。">Chọn <b>Thêm vào màn hình chính</b>.</li>
+      <li data-zh="點「安裝」或「新增」。">Bấm <b>Cài đặt</b> hoặc <b>Thêm</b>.</li>
+    </ol>
+    <p data-may="may" hidden data-zh="請用手機開啟此頁面，以新增按鈕。">Hãy mở trang này bằng điện thoại để tạo nút.</p>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id), ua = navigator.userAgent;
+const tuNut = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let tieng = 'vi';
+try { tieng = localStorage.getItem('ngonngu') === 'zh' ? 'zh' : 'vi'; } catch (e) { /* không đọc được thì để tiếng Việt */ }
+if (new URLSearchParams(location.search).get('ngonngu') === 'zh') tieng = 'zh';
+
+const diaChi = () => LINK + (tieng === 'zh' ? '?ngonngu=zh' : '');
+const chuViet = new Map([...document.querySelectorAll('[data-zh]')].map(o => [o, o.innerHTML]));
+function hien() {
+  document.documentElement.lang = tieng === 'zh' ? 'zh-Hant' : 'vi';
+  chuViet.forEach((v, o) => { if (tieng === 'zh') o.textContent = o.dataset.zh; else o.innerHTML = v; });
+  $('ngonNgu').textContent = tieng === 'zh' ? 'Tiếng Việt' : '中文';
+  $('vao').href = diaChi();
+}
+$('ngonNgu').onclick = () => {
+  tieng = tieng === 'zh' ? 'vi' : 'zh'; hien();
+  try { localStorage.setItem('ngonngu', tieng); } catch (e) { /* không lưu được thì lần sau chọn lại */ }
+};
+hien();
+
+const may = /Zalo/i.test(ua) ? 'zalo' : /iPhone|iPad|iPod/.test(ua) ? 'iphone' : /SamsungBrowser/.test(ua) ? 'samsung' : /Android/.test(ua) ? 'android' : 'may';
+document.querySelector('[data-may=' + may + ']').hidden = false;
+
+// Chrome trên Android cho phép thêm nút chỉ với một lần bấm.
+let moi = null;
+addEventListener('beforeinstallprompt', e => {
+  if (may === 'may') return;
+  e.preventDefault(); moi = e; $('cai').hidden = false;
+  document.querySelector('[data-may=' + may + ']').hidden = true;
+});
+$('cai').onclick = async () => {
+  if (!moi) return;
+  moi.prompt(); await moi.userChoice; moi = null; $('cai').hidden = true;
+  document.querySelector('[data-may=' + may + ']').hidden = false;
+};
+addEventListener('appinstalled', () => { $('huongDan').hidden = true; });
+
+// Mở từ nút trên màn hình thì vào thẳng trang đăng ký.
+if (tuNut) { $('huongDan').hidden = true; location.replace(diaChi()); }
+}
+</script>
+</body>
+</html>
